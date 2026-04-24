@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Pemesanan</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;}
+
+body{
+  background:linear-gradient(135deg,#1d2b64,#f8cdda);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* CONTAINER */
+.container{
+  width:90%;
+  max-width:420px;
+  backdrop-filter:blur(15px);
+  background:rgba(255,255,255,0.1);
+  border-radius:20px;
+  padding:20px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.2);
+  animation:fadeIn 1s ease;
+}
+
+/* HEADER */
+.header{
+  color:#fff;
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.header h2{
+  margin-bottom:6px;
+}
+
+/* PROGRESS BAR */
+.bar{
+  width:100%;
+  height:6px;
+  background:rgba(255,255,255,0.2);
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.fill{
+  height:100%;
+  width:100%;
+  background:#00ffcc;
+  transition:1s linear;
+}
+
+/* INPUT FLOATING */
+.group{
+  position:relative;
+  margin-bottom:18px;
+}
+
+input{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:10px;
+  outline:none;
+  background:rgba(255,255,255,0.2);
+  color:#fff;
+}
+
+label{
+  position:absolute;
+  left:12px;
+  top:12px;
+  color:#ddd;
+  font-size:14px;
+  transition:0.3s;
+  pointer-events:none;
+}
+
+input:focus + label,
+input:not(:placeholder-shown) + label{
+  top:-8px;
+  font-size:12px;
+  color:#00ffcc;
+}
+
+/* BUTTON */
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:#aaa;
+  color:#fff;
+  font-size:16px;
+  cursor:not-allowed;
+  transition:0.3s;
+}
+
+button.active{
+  background:#00ffcc;
+  color:#000;
+  cursor:pointer;
+  box-shadow:0 0 15px #00ffcc;
+}
+
+/* ANIMASI */
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h2>Data Pemesanan</h2>
+    <p>Sisa waktu: <span id="timer">10:00</span></p>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+  </div>
+
+  <!-- FORM -->
+  <div class="group">
+    <input type="text" id="nama" placeholder=" " />
+    <label>Nama Lengkap</label>
+  </div>
+
+  <div class="group">
+    <input type="text" id="nik" placeholder=" " />
+    <label>Nomor Identitas</label>
+  </div>
+
+  <div class="group">
+    <input type="email" id="email" placeholder=" " />
+    <label>E-mail</label>
+  </div>
+
+  <div class="group">
+    <input type="tel" id="hp" placeholder=" " />
+    <label>No. Handphone</label>
+  </div>
+
+  <div class="group">
+    <input type="text" id="alamat" placeholder=" " />
+    <label>Alamat Lengkap</label>
+  </div>
+
+  <button id="btn" disabled onclick="goNext()">Jenis Ticket</button>
+
+</div>
+
+<script>
+// VALIDASI
+const inputs = document.querySelectorAll("input");
+const btn = document.getElementById("btn");
+
+inputs.forEach(i=>{
+  i.addEventListener("input", check);
+});
+
+function check(){
+  let ok = true;
+  inputs.forEach(i=>{
+    if(i.value.trim()==="") ok=false;
+  });
+
+  if(ok){
+    btn.disabled=false;
+    btn.classList.add("active");
+  }else{
+    btn.disabled=true;
+    btn.classList.remove("active");
+  }
+}
+
+// REDIRECT
+function goNext(){
+  window.location.href="https://isoplusrun.github.io/BESOKONSER/";
+}
+
+// COUNTDOWN + PROGRESS
+let time = 600;
+const fill = document.getElementById("fill");
+
+function timer(){
+  let m = Math.floor(time/60);
+  let s = time%60;
+
+  document.getElementById("timer").innerText =
+    `${m}:${s<10?"0"+s:s}`;
+
+  fill.style.width = (time/600)*100 + "%";
+
+  if(time>0){
+    time--;
+    setTimeout(timer,1000);
+  }else{
+    alert("Waktu habis!");
+    location.reload();
+  }
+}
+
+timer();
+</script>
+
+</body>
+</html>
